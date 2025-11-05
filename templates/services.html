@@ -1,0 +1,383 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+    <!-- Hero Section -->
+  <section class="relative hero-bg3 bg-cover bg-center text-center text-white overflow-hidden">
+
+    <!-- Overlay for better text contrast -->
+    <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+
+    <!-- Floating Search (Top Right Corner) -->
+    <div class="absolute top-6 right-8 z-20 w-72" data-aos="fade-left">
+      <form class="relative">
+        <input 
+          type="search"
+          class="w-full py-2 pl-4 pr-10 rounded-full bg-white bg-opacity-90 text-gray-800 placeholder-gray-500 focus:outline-none focus:ring-4 focus:ring-[color:#800000] transition"
+          placeholder="Search the site...">
+        <button type="submit" class="absolute right-3 top-2.5 text-[color:#800000] hover:text-red-900 transition">
+          <i data-feather="search"></i>
+        </button>
+      </form>
+    </div>
+
+    <!-- Content -->
+    <div class="relative z-10 container mx-auto px-6 py-32 flex flex-col items-center justify-center">
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-4 animate-hero"
+            data-aos="fade-down">
+        
+            <span class="text-[color:#FFD700] animate-shimmer-pulse">Our Membership Services</span>
+        </h1>
+        <p class="text-lg sm:text-xl text-gray-200 max-w-3xl mx-auto mb-6" data-aos="fade-up">
+          Serving educators across Fiji since 1934 with dedication and excellence.
+        </p>
+
+        <p class="text-xl italic font-semibold gold-text mb-10 typewriter"
+            data-aos="fade-up" data-aos-delay="100">
+            “Service Before Self”
+        </p>
+      
+    </div>
+
+    <!-- Maroon Waves -->
+    <svg class="waves absolute bottom-0 left-0 w-full" xmlns="http://www.w3.org/2000/svg"
+      xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 24 150 28"
+      preserveAspectRatio="none" shape-rendering="auto">
+
+      <defs>
+        <linearGradient id="maroonGradient" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#800000" />   <!-- Dark maroon -->
+          <stop offset="100%" stop-color="#800000" /> <!-- Light maroon -->
+        </linearGradient>
+        <path id="gentle-wave"
+          d="M-160 44c30 0 58-18 88-18s58 18 88 18 58-18 88-18 58 18 88 18v44h-352z" />
+      </defs>
+
+      <g class="parallax">
+        <use xlink:href="#gentle-wave" x="48" y="0" fill="url(#maroonGradient)" opacity="0.7" />
+        <use xlink:href="#gentle-wave" x="48" y="3" fill="url(#maroonGradient)" opacity="0.5" />
+        <use xlink:href="#gentle-wave" x="48" y="5" fill="url(#maroonGradient)" opacity="0.3" />
+        <use xlink:href="#gentle-wave" x="48" y="7" fill="url(#maroonGradient)" opacity="1" />
+      </g>
+    </svg>
+</section>
+<!--END HERO SECTION-->
+
+    <!-- Services Section -->
+    <div class="py-12 maroon-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h2 class="text-base gold-text font-semibold tracking-wide uppercase">Union First</h2>
+                <h1 class="mt-2 text-3xl leading-8 font-extrabold tracking-tight gold-text sm:text-4xl">
+                    United We Stand
+                </h1>
+                <p class="mt-4 max-w-2xl text-xl text-white mx-auto">
+                    While we provide 13 member benefits, our foundation is the unity and solidarity of teachers as one professional family
+                </p>
+            </div>
+
+            <!-- Services Cards -->
+            <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Industrial Relations -->
+                <div class="bg-gray-50 rounded-lg shadow-md overflow-hidden hover:shadow-lg transition" data-aos="fade-up">
+                    <div class="p-6">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0 bg-maroon-100 rounded-md p-3">
+                                <i data-feather="briefcase" class="maroon-text w-6 h-6"></i>
+                            </div>
+                            <div class="ml-5">
+                                <h3 class="text-lg font-medium text-gray-900">Industrial Relations</h3>
+                            </div>
+                        </div>
+                        <div class="mt-4 text-gray-600">
+                            <ul class="list-disc pl-5 space-y-2">
+                                <li>Salary negotiations</li>
+                                <li>Working conditions advocacy</li>
+                                <li>Contract negotiations</li>
+                                <li>Grievance handling</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Welfare Benefits -->
+                <div class="bg-gray-50 rounded-lg shadow-md overflow-hidden hover:shadow-lg transition" data-aos="fade-up" data-aos-delay="100">
+                    <div class="p-6">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0 bg-maroon-100 rounded-md p-3">
+                                <i data-feather="heart" class="maroon-text w-6 h-6"></i>
+                            </div>
+                            <div class="ml-5">
+                                <h3 class="text-lg font-medium text-gray-900">Welfare Benefits</h3>
+                            </div>
+                        </div>
+                        <div class="mt-4 text-gray-600">
+                            <ul class="list-disc pl-5 space-y-2">
+                                <li>Medical assistance</li>
+                                <li>Funeral grants</li>
+                                <li>Education assistance</li>
+                                <li>Marriage grants</li>
+                                <li>Maternity grants</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Loan Services -->
+                <div class="bg-gray-50 rounded-lg shadow-md overflow-hidden hover:shadow-lg transition" data-aos="fade-up" data-aos-delay="200">
+                    <div class="p-6">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0 bg-maroon-100 rounded-md p-3">
+                                <i data-feather="dollar-sign" class="maroon-text w-6 h-6"></i>
+                            </div>
+                            <div class="ml-5">
+                                <h3 class="text-lg font-medium text-gray-900">Loan Services</h3>
+                            </div>
+                        </div>
+                        <div class="mt-4 text-gray-600">
+                            <ul class="list-disc pl-5 space-y-2">
+                                <li>Education loans</li>
+                                <li>Housing loans</li> 
+                                <li>Vehicle loans</li>
+                                <li>Personal loans</li>
+                                <li>Low interest rates</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Professional Development -->
+                <div class="bg-gray-50 rounded-lg shadow-md overflow-hidden hover:shadow-lg transition" data-aos="fade-up">
+                    <div class="p-6">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0 bg-maroon-100 rounded-md p-3">
+                                <i data-feather="book" class="maroon-text w-6 h-6"></i>
+                            </div>
+                            <div class="ml-5">
+                                <h3 class="text-lg font-medium text-gray-900">Professional Development</h3>
+                            </div>
+                        </div>
+                        <div class="mt-4 text-gray-600">
+                            <ul class="list-disc pl-5 space-y-2">
+                                <li>Training workshops</li>
+                                <li>Professional courses</li>
+                                <li>Conferences</li>
+                                <li>Leadership programs</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Housing Assistance -->
+                <div class="bg-gray-50 rounded-lg shadow-md overflow-hidden hover:shadow-lg transition" data-aos="fade-up" data-aos-delay="100">
+                    <div class="p-6">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0 bg-maroon-100 rounded-md p-3">
+                                <i data-feather="home" class="maroon-text w-6 h-6"></i>
+                            </div>
+                            <div class="ml-5">
+                                <h3 class="text-lg font-medium text-gray-900">Housing Assistance</h3>
+                            </div>
+                        </div>
+                        <div class="mt-4 text-gray-600">
+                            <ul class="list-disc pl-5 space-y-2">
+                                <li>Apartment rentals</li>
+                                <li>Housing consultations</li>
+                                <li>Property advice</li>
+                                <li>Relocation support</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Retirement Support -->
+                <div class="bg-gray-50 rounded-lg shadow-md overflow-hidden hover:shadow-lg transition" data-aos="fade-up" data-aos-delay="200">
+                    <div class="p-6">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0 bg-maroon-100 rounded-md p-3">
+                                <i data-feather="umbrella" class="maroon-text w-6 h-6"></i>
+                            </div>
+                            <div class="ml-5">
+                                <h3 class="text-lg font-medium text-gray-900">Retirement Support</h3>
+                            </div>
+                        </div>
+                        <div class="mt-4 text-gray-600">
+                            <ul class="list-disc pl-5 space-y-2">
+                                <li>Retirement planning</li>
+                                <li>Financial advice</li>
+                                <li>Benefits processing</li>
+                                <li>RFTA membership</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- How to Access Services -->
+    <div class="py-12 maroon-bg text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h2 class="text-base gold-text font-semibold tracking-wide uppercase">Accessing Services</h2>
+                <p class="mt-2 text-3xl leading-8 gold-text tracking-tight sm:text-4xl">
+                    How To Benefit From FTA Services
+                </p>
+            </div>
+
+            <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-lg p-8" data-aos="fade-up">
+                    <div class="text-center">
+                        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full maroon-bg">
+                            <i data-feather="user-plus" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <h3 class="mt-6 text-xl font-semibold maroon-text">Become a Member</h3>
+                        <p class="mt-4 text-gray-600">
+                            Register as an FTA member through your school branch or our headquarters
+                        </p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg p-8" data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-center">
+                        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full maroon-bg">
+                            <i data-feather="file-text" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <h3 class="mt-6 text-xl font-semibold maroon-text">Submit Forms</h3>
+                        <p class="mt-4 text-gray-600">
+                            Complete relevant application forms available at branches or download from our website
+                        </p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg p-8" data-aos="fade-up" data-aos-delay="200">
+                    <div class="text-center">
+                        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full maroon-bg">
+                            <i data-feather="mail" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <h3 class="mt-6 text-xl font-semibold maroon-text">Contact Us</h3>
+                        <p class="mt-4 text-gray-600">
+                            Reach out to your branch representative or FTA headquarters for assistance
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<!-- FAQ Accordion Section -->
+<div class="py-12 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center">
+      <h2 class="text-base maroon-text font-semibold tracking-wide uppercase">Questions</h2>
+      <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight maroon-text sm:text-4xl">
+        Frequently Asked Questions
+      </p>
+    </div>
+
+    <div class="mt-12 max-w-3xl mx-auto">
+      {% for cat in faq_categories %}
+      <div class="mb-8">
+        <h3 class="text-lg font-semibold maroon-text mb-3">{{ cat.name }}</h3>
+        {% if cat.description %}
+          <p class="text-sm text-gray-800 mb-4">{{ cat.description }}</p>
+        {% endif %}
+
+        <div class="space-y-3">
+          {% for faq in cat.active_faqs %}
+          <div class="bg-white rounded-lg shadow-sm overflow-hidden border border-gray-100" data-faq-id="faq-{{ faq.id }}">
+            <button
+              type="button"
+              class="w-full px-5 py-4 text-left flex items-start justify-between focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#FFD700] transition"
+              aria-expanded="false"
+              aria-controls="faq-panel-{{ faq.id }}"
+              onclick="toggleFaq(event, '{{ faq.id }}')"
+            >
+              <div>
+                <p class="text-base font-medium maroon-text">{{ faq.question }}</p>
+                
+              </div>
+
+              <svg class="w-5 h-5 text-gray-400 transform transition-transform" id="faq-icon-{{ faq.id }}" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M6 8l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+
+            <div id="faq-panel-{{ faq.id }}" class="px-5 pb-5 max-h-0 overflow-hidden transition-[max-height] duration-300" aria-hidden="true">
+              <div class="pt-5 text-gray-700 prose max-w-none">
+                {{ faq.answer|linebreaks }}
+              </div>
+            </div>
+          </div>
+          {% empty %}
+            <p class="text-gray-500">No FAQs in this category.</p>
+          {% endfor %}
+        </div>
+      </div>
+      {% empty %}
+        <p class="text-center text-gray-500">No FAQ categories available at the moment.</p>
+      {% endfor %}
+
+      <div class="mt-10 text-center">
+        <a href="{% url 'faq_list' %}" class="inline-flex items-center px-6 py-3 border border-maroon text-maroon rounded-md shadow-sm text-base font-medium hover:bg-maroon hover:text-white">
+          View All FAQs
+          <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Accordion JS -->
+<script>
+function toggleFaq(event, id) {
+  const btn = event.currentTarget;
+  const panel = document.getElementById('faq-panel-' + id);
+  const icon = document.getElementById('faq-icon-' + id);
+  const expanded = btn.getAttribute('aria-expanded') === 'true';
+
+  if (expanded) {
+    btn.setAttribute('aria-expanded', 'false');
+    panel.style.maxHeight = null;
+    panel.setAttribute('aria-hidden', 'true');
+    icon.classList.remove('rotate-180');
+  } else {
+    // Collapse all other panels for single-open behavior
+    document.querySelectorAll('[id^="faq-panel-"]').forEach(p => {
+      if (p.id !== 'faq-panel-' + id) {
+        p.style.maxHeight = null;
+        p.setAttribute('aria-hidden','true');
+        const otherBtn = p.previousElementSibling;
+        otherBtn.setAttribute('aria-expanded','false');
+        otherBtn.querySelector('svg').classList.remove('rotate-180');
+      }
+    });
+
+    btn.setAttribute('aria-expanded', 'true');
+    panel.style.maxHeight = panel.scrollHeight + 'px';
+    panel.setAttribute('aria-hidden', 'false');
+    icon.classList.add('rotate-180');
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('[id^="faq-panel-"]').forEach(panel => {
+    panel.style.maxHeight = null;
+  });
+});
+</script>
+
+<!-- CSS Helpers -->
+<style>
+.rotate-180 { transform: rotate(180deg); }
+.line-clamp-1 {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+</style>
+
+    {% endblock %}

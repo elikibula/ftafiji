@@ -1,0 +1,712 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load humanize %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="relative bg-cover bg-center bg-no-repeat text-white text-center overflow-hidden"
+  style="background-image: url('{% static 'assets/images/homeimage.jpg' %}');">
+  <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+
+  <!-- Floating Search (Top Right Corner) -->
+  <div class="absolute top-6 right-8 z-20 w-72" data-aos="fade-left">
+    <form class="relative">
+      <input 
+        type="search"
+        class="w-full py-2 pl-4 pr-10 rounded-full bg-white bg-opacity-90 text-gray-800 placeholder-gray-500 focus:outline-none focus:ring-4 focus:ring-[color:#800000] transition"
+        placeholder="Search the site...">
+      <button type="submit" class="absolute right-3 top-2.5 text-[color:#800000] hover:text-red-900 transition">
+        <i data-feather="search"></i>
+      </button>
+    </form>
+  </div>
+
+  <!-- Hero Content -->
+  <div class="relative z-10 container mx-auto px-6 py-32 flex flex-col items-center justify-center">
+    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-4 animate-hero" data-aos="fade-down">
+      Welcome to the 
+      <span class="text-[color:#FFD700] animate-shimmer-pulse">Fijian Teachers Association</span>
+    </h1>
+    <p class="text-lg sm:text-xl text-gray-200 max-w-3xl mx-auto mb-6" data-aos="fade-up">
+      Serving educators across Fiji since 1934 with dedication and excellence.
+    </p>
+    <p class="text-xl italic font-semibold gold-text mb-10 typewriter" data-aos="fade-up" data-aos-delay="100">
+      “Service Before Self”
+    </p>
+
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="https://member.fta.org.fj/Account/Login?ReturnUrl=%2F" target="_blank"
+         class="bg-[color:#800000] text-white font-semibold py-3 px-8 rounded-full text-lg shadow-lg 
+                transition duration-300 ease-in-out transform hover:bg-yellow-500 hover:scale-105 hover:animate-glow-bounce"
+         data-aos="fade-up" data-aos-delay="200">
+        FTA Membership Portal Login
+      </a>
+      <a href="https://ftactl.org.fj/" target="_blank"
+         class="bg-[color:#800000] text-white font-semibold py-3 px-8 rounded-full text-lg shadow-lg 
+                transition duration-300 ease-in-out transform hover:bg-yellow-500 hover:scale-105 hover:animate-glow-bounce"
+         data-aos="fade-up" data-aos-delay="200">
+        FTA Co-operative Thrift Limited
+      </a>
+    </div>
+  </div>
+
+  <!-- Maroon Waves SVG -->
+  <svg class="waves absolute bottom-0 left-0 w-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 24 150 28" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="maroonGradient" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#800000" />
+        <stop offset="100%" stop-color="#800000" />
+      </linearGradient>
+      <path id="gentle-wave" d="M-160 44c30 0 58-18 88-18s58 18 88 18 58-18 88-18 58 18 88 18v44h-352z"/>
+    </defs>
+    <g class="parallax">
+      <use xlink:href="#gentle-wave" x="48" y="0" fill="url(#maroonGradient)" opacity="0.7"/>
+      <use xlink:href="#gentle-wave" x="48" y="3" fill="url(#maroonGradient)" opacity="0.5"/>
+      <use xlink:href="#gentle-wave" x="48" y="5" fill="url(#maroonGradient)" opacity="0.3"/>
+      <use xlink:href="#gentle-wave" x="48" y="7" fill="url(#maroonGradient)" opacity="1"/>
+    </g>
+  </svg>
+</section>
+<!-- END HERO -->
+
+<!-- NEWS SECTION -->
+<div class="py-16 maroon-bg text-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-10">
+      <h1 class="text-4xl font-extrabold tracking-tight gold-text">Latest News Updates</h1>
+      <p class="text-lg text-gray-200 mt-2">Stay informed with the latest announcements, events, and developments.</p>
+    </div>
+
+    {% if latest_news %}
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        {% for news in latest_news %}
+          {# safe URL: prefer slug, fall back to pk-based photo_news detail #}
+          {% if news.slug %}
+            {% url 'news:news_detail' news.slug as item_url %}
+          {% else %}
+            {% url 'news:photo_news_detail' news.pk as item_url %}
+          {% endif %}
+
+          <a href="{{ item_url }}" class="block transform hover:scale-105 transition-all duration-300">
+            <div class="bg-white text-gray-800 rounded-2xl overflow-hidden h-[350px] flex flex-col 
+                        border-4 border-[#FFD700] 
+                        shadow-[0_0_10px_rgba(255,215,0,0.3),0_0_20px_rgba(255,215,0,0.2)] 
+                        hover:shadow-[0_0_25px_rgba(255,215,0,0.6),0_0_50px_rgba(255,215,0,0.4),0_0_75px_rgba(255,215,0,0.2)] 
+                        transition-shadow duration-300">
+              {% if news.image %}
+                <img src="{{ news.image.url }}" alt="{{ news.title }}" class="w-full h-30 object-cover rounded-t-2xl">
+              {% else %}
+                <div class="w-full h-48 bg-gray-200 flex items-center justify-center rounded-t-2xl">
+                  <span class="text-gray-400 font-semibold">No Image Available</span>
+                </div>
+              {% endif %}
+              <div class="p-6 flex-1 flex flex-col justify-between">
+                <div>
+                  <h3 class="text-xl font-semibold text-maroon-800 mb-2">{{ news.title }}</h3>
+                  <p class="text-gray-600 text-sm mb-4">{{ news.content| striptags | truncatewords:15 }}</p>
+                </div>
+                <div class="flex justify-between items-center text-sm text-gray-500 mt-auto">
+                  <span>{{ news.date_posted|date:"d M, Y" }}</span>
+                </div>
+                <time class="text-sm text-gray-400 flex items-center gap-2">
+                  <i class="fa fa-clock-o" aria-hidden="true"></i>
+                  <span>{{ news.date_posted|naturaltime }}</span>
+                </time>
+              </div>
+            </div>
+          </a>
+        {% endfor %}
+      </div>
+
+      <div class="text-center mt-12">
+        <a href="{% url 'news:news_list' %}" class="inline-block bg-fta-gold text-maroon-900 font-semibold py-3 px-10 rounded-full 
+                shadow-lg hover:bg-yellow-400 hover:shadow-[0_0_20px_rgba(255,215,0,0.6)] transition-transform transform hover:scale-105 duration-300">
+          View All News
+        </a>
+      </div>
+    {% else %}
+      <p class="text-center text-gray-300 mt-6">No news available at the moment. Please check back later.</p>
+    {% endif %}
+  </div>
+</div>
+
+<!--Join FTA-->
+<div class="relative overflow-hidden text-center">
+    <!-- Background Image -->
+    <div class="absolute inset-0 bg-fixed bg-cover bg-center"
+         style="background-image: url('/static/assets/images/fta_staff3.jpg');"></div>
+
+    <!-- Overlay for readability -->
+    <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+
+    <!-- Content -->
+    <div class="relative z-10 p-10 text-white" data-aos="fade-right">
+        <h3 class="text-3xl font-semibold gold-text">Join FTA Today</h3>
+        <p class="mt-4 text-lg text-white max-w-3xl mx-auto">
+            Become part of Fiji's most respected teachers' association. Enjoy representation, professional development opportunities, and comprehensive member benefits.
+        </p>
+
+        <div class="mt-8" data-aos="fade-up" data-aos-delay="200">
+            <a href="{% url 'register' %}"
+               class="bg-[color:#800000] text-white font-semibold py-3 px-8 rounded-full text-lg shadow-lg 
+                      transition duration-300 ease-in-out transform hover:bg-yellow-500 hover:scale-105 hover:animate-glow-bounce">
+                Register Now!
+            </a>
+        </div>
+    </div>
+</div>
+<!--END Join FTA-->
+
+<!-- EVENTS SECTION -->
+<div class="py-16 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-10">
+      <h1 class="text-4xl font-extrabold tracking-tight maroon-text">Upcoming Events</h1>
+      <p class="text-lg text-gray-600 mt-2">Join our latest workshops, conferences, and community gatherings.</p>
+    </div>
+
+    {% if events %}
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for event in events %}
+          <!-- Event Card -->
+          <div class="event-card maroon-bg rounded-xl shadow hover:shadow-lg p-5 cursor-pointer transition transform hover:-translate-y-1"
+               data-event-id="{{ event.id }}">
+            {% if event.image %}
+              <img src="{{ event.image.url }}" class="rounded-lg mb-3 h-48 w-full object-cover" alt="{{ event.title }}">
+            {% endif %}
+            <h2 class="text-xl font-semibold mb-1 gold-text">{{ event.title }}</h2>
+            <h2 class="text-sm text-white">DATE:
+              {{ event.start|date:"M d, Y H:i" }}
+              {% if event.end %}– {{ event.end|date:"M d, Y H:i" }}{% endif %}
+            </h2>
+            <p class="mt-2 text-gray-50 line-clamp-3">
+              {{ event.description|striptags|truncatewords:25 }}
+            </p>
+          </div>
+
+          <!-- Event Modal -->
+          <div id="modal-{{ event.id }}" class="hidden fixed inset-0 z-50 bg-black bg-opacity-50 flex items-center justify-center">
+            <div class="bg-gray-100 rounded-2xl p-8 w-full max-w-2xl relative shadow-xl">
+              <button class="absolute top-3 right-3 text-gray-600 text-2xl font-bold hover:text-gray-800 close-modal">&times;</button>
+
+              {% if event.image %}
+                <img src="{{ event.image.url }}" class="rounded-lg mb-4 h-56 w-full object-cover" alt="{{ event.title }}">
+              {% endif %}
+              <h1 class="text-2xl font-bold mb-2 maroon-text">{{ event.title }}</h1>
+              <h2 class="text-xl text-red-900 mb-4">DATE: 
+                {{ event.start|date:"M d, Y H:i" }}
+                {% if event.end %}– {{ event.end|date:"M d, Y H:i" }}{% endif %}
+              </h2>
+
+              <div class="prose max-w-none">{{ event.description|safe }}</div>
+
+              <div class="mt-6 text-sm text-maroon-900 space-y-1">
+                <h2 class="text-xl"><strong>Location:</strong> {{ event.location }}</h2>
+                <p><strong>Organizer:</strong> {{ event.organizer }}</p>
+                {% if event.capacity %} <p><strong>Capacity:</strong> {{ event.capacity }}</p>{% endif %}
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="text-center text-gray-500 mt-6">No upcoming events at the moment.</p>
+    {% endif %}
+  </div>
+</div>
+<!-- END EVENTS -->
+
+<!-- SERVICES SECTION -->
+<div class="py-12 maroon-bg text-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center">
+      <h2 class="text-base gold-text font-semibold tracking-wide uppercase">What we do best</h2>
+      <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight sm:text-4xl gold-text">
+        Supporting Educators Every Step of the Way
+      </p>
+    </div>
+
+    <div class="mt-10">
+      <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <a href="{% url 'services' %}" class="block bg-white rounded-lg shadow-lg overflow-hidden transform transition duration-300 hover:scale-105 hover:shadow-2xl" data-aos="fade-up">
+          <div class="p-6">
+            <div class="flex items-center">
+              <div class="flex-shrink-0 bg-maroon-100 rounded-md p-3">
+                <i data-feather="briefcase" class="maroon-text"></i>
+              </div>
+              <div class="ml-5">
+                <h3 class="text-lg leading-6 font-medium text-gray-900">Industrial Relations</h3>
+              </div>
+            </div>
+            <div class="mt-2 text-gray-600">Advocacy and support for teachers across all education sectors.</div>
+          </div>
+        </a>
+
+        <a href="{% url 'services' %}" class="block bg-white rounded-lg shadow-lg overflow-hidden transform transition duration-300 hover:scale-105 hover:shadow-2xl" data-aos="fade-up" data-aos-delay="100">
+          <div class="p-6">
+            <div class="flex items-center">
+              <div class="flex-shrink-0 bg-maroon-100 rounded-md p-3">
+                <i data-feather="heart" class="maroon-text"></i>
+              </div>
+              <div class="ml-5">
+                <h3 class="text-lg leading-6 font-medium text-gray-900">Member Benefits</h3>
+              </div>
+            </div>
+            <div class="mt-2 text-gray-600">13 comprehensive benefits including medical, education and funeral assistance.</div>
+          </div>
+        </a>
+
+        <a href="{% url 'services' %}" class="block bg-white rounded-lg shadow-lg overflow-hidden transform transition duration-300 hover:scale-105 hover:shadow-2xl" data-aos="fade-up" data-aos-delay="200">
+          <div class="p-6">
+            <div class="flex items-center">
+              <div class="flex-shrink-0 bg-maroon-100 rounded-md p-3">
+                <i data-feather="dollar-sign" class="maroon-text"></i>
+              </div>
+              <div class="ml-5">
+                <h3 class="text-lg leading-6 font-medium text-gray-900">Loan Products</h3>
+              </div>
+            </div>
+            <div class="mt-2 text-gray-600">Three loan options to support our members' financial needs.</div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-10 text-center">
+        <a href="{% url 'faq_list' %}" class="inline-flex items-center px-6 py-3 border border-maroon text-maroon rounded-md shadow-sm text-base font-medium hover:bg-maroon hover:text-white">
+          View All FAQs
+          <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
+
+  </div>
+</div>
+<!-- END SERVICES -->
+
+<!-- MEMBERSHIP / AREAS SECTION (merged here) -->
+<section id="membership" class="py-8 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-6">
+      <h2 class="text-base maroon-text font-semibold tracking-wide uppercase">Where are we?</h2>
+      <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight sm:text-4xl maroon-text">
+        We are represented Fiji wide
+      </p>
+    </div>
+
+    <div class="flex flex-wrap gap-3 justify-center mb-6">
+      {% for area in areas %}
+        <button command="show-modal" commandfor="dialog-{{ area.id }}"
+                class="bg-[color:#800000] text-white font-semibold py-3 px-8 rounded-full text-lg shadow-lg 
+                transition duration-300 ease-in-out transform hover:bg-yellow-500 hover:scale-105 hover:animate-glow-bounce"
+         data-aos="fade-up" data-aos-delay="200">
+          {{ area.name }}
+        </button>
+      {% endfor %}
+    </div>
+
+    <p class="text-center text-sm text-gray-500 mb-6">Click an area to view branches and representatives.</p>
+
+    <!-- Per-area modals (one per area) -->
+    {% for area in areas %}
+    <dialog id="dialog-{{ area.id }}" class="fixed inset-0 z-50 size-auto max-h-none max-w-none overflow-y-auto bg-transparent" aria-labelledby="dialog-title-{{ area.id }}">
+      <div class="fixed inset-0 bg-gray-900/60" data-backdrop></div>
+
+      <div class="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
+        <div class="relative transform overflow-hidden rounded-lg bg-white text-left shadow-xl sm:my-8 sm:w-full sm:max-w-3xl">
+          <div class="px-6 py-5">
+            <div class="flex items-start gap-4">
+              <div class="flex-shrink-0 w-12 h-12 rounded-full bg-maroon-100 flex items-center justify-center">
+                
+              </div>
+              <div class="flex-1">
+                <h3 id="dialog-title-{{ area.id }}" class="text-2xl font-semibold maroon-text">{{ area.name }} FTA Area</h3>
+                {% if area.summary %}<p class="text-sm text-gray-500 mt-1">{{ area.summary }}</p>{% endif %}
+              </div>
+            </div>
+
+            <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <h2 class="text-xl font-semibold maroon-text">Branches</h2>
+                <ul class="mt-2 space-y-2">
+                  {% for branch in area.branches.all %}
+                    <li class="bg-gray-100 rounded-md p-3 flex items-center justify-between">
+                      <div>
+                        <div class="font-medium text-gray-800">{{ branch.name }} Branch</div>
+                        {% if branch.address %}<div class="text-xs text-gray-500">{{ branch.address }}</div>{% endif %}
+                      </div>
+                      <div class="flex flex-col items-end">
+                        <button type="button" class="view-branch-map text-sm text-blue-600" data-branch-id="{{ branch.id }}" data-lat="{{ branch.latitude }}" data-lng="{{ branch.longitude }}">View on map</button>
+                        <button type="button" class="open-branch-details mt-2 inline-block maroon-bg text-white px-3 py-1 rounded text-sm" data-branch-id="{{ branch.id }}">Contact</button>
+                      </div>
+                    </li>
+                  {% empty %}
+                    <li class="text-sm text-gray-500">No branches listed.</li>
+                  {% endfor %}
+                </ul>
+              </div>
+
+              <div>
+                <h4 class="text-xl font-semibold maroon-text">Representative</h4>
+                <ul class="mt-2 space-y-3">
+                  {% for rep in area.reps.all %}
+                    <li class="flex items-start gap-3 bg-gray-100 rounded-md p-3">
+                      <div class="w-12 h-12 rounded-full bg-gray-100 overflow-hidden flex items-center justify-center">
+                        {% if rep.photo %}
+                          <img src="{{ rep.photo.url }}" alt="{{ rep.name }}" class="w-full h-full object-cover">
+                        {% else %}
+                          <span class="text-sm text-gray-600">{{ rep.name|slice:":1" }}</span>
+                        {% endif %}
+                      </div>
+                      <div class="flex-1">
+                        <div class="font-medium maroon-text">{{ rep.name }}</div>
+                        <div class="text-xs text-gray-900">{{ rep.role }}</div>
+                        <div class="text-sm text-gray-700 mt-1">
+                          {% if rep.phone %}<a href="tel:{{ rep.phone }}" class="block">{{ rep.phone }}</a>{% endif %}
+                          {% if rep.email %}<a href="mailto:{{ rep.email }}" class="block text-blue-600">{{ rep.email }}</a>{% endif %}
+                        </div>
+                        {% if rep.branch %}<div class="text-xs mt-1 text-gray-500">Branch: {{ rep.branch.name }}</div>{% endif %}
+                      </div>
+                    </li>
+                  {% empty %}
+                    <li class="text-sm text-gray-500">No representatives listed.</li>
+                  {% endfor %}
+                </ul>
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <div id="map-area-{{ area.id }}" data-area-id="{{ area.id }}" class="hidden h-48 rounded-md overflow-hidden border"></div>
+            </div>
+
+          </div>
+
+          <div class="bg-gray-50 px-4 py-3 sm:flex sm:flex-row-reverse sm:px-6">
+            <button type="button" command="close" commandfor="dialog-{{ area.id }}" class="inline-flex w-full justify-center rounded-md maroon-bg px-3 py-2 text-sm font-semibold gold-text sm:ml-3 sm:w-auto">Close</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    {% endfor %}
+
+        <!-- Branch details modal (reusable) -->
+        <div id="branchDetailsModal" class="hidden fixed inset-0 z-60 bg-black bg-opacity-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg max-w-md w-full p-4 relative">
+            <button id="branchDetailsClose" class="absolute top-3 right-3 text-xl text-gray-600">&times;</button>
+            <div id="branchDetailsContent"></div>
+        </div>
+        </div>
+
+    </div>
+    <div class="flex justify-center">
+      <a href="{% url 'staff_members:team' %}"
+        class="bg-[color:#800000] text-white font-semibold py-3 px-8 rounded-full text-lg shadow-lg 
+                transition duration-300 ease-in-out transform hover:bg-yellow-500 hover:scale-105 hover:animate-glow-bounce"
+        data-aos="fade-up" data-aos-delay="200">
+        Meet our Executive Team
+      </a>
+    </div>
+</section>
+<!-- END MEMBERSHIP -->
+    <!--Join FTA-->
+<div class="relative overflow-hidden text-center">
+    <!-- Background Image -->
+    <div class="absolute inset-0 bg-cover bg-center"
+         style="background-image: url('/static/assets/images/fta_staff33.jpg');"></div>
+
+    <!-- Overlay for readability -->
+    <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+
+    <!-- Content -->
+    <div class="relative  p-10 text-white" data-aos="fade-right">
+        <h3 class="text-3xl font-semibold gold-text">Join FTA Today</h3>
+        <p class="mt-4 text-lg text-white">
+            Become part of Fiji's most respected teachers' association. Enjoy representation, professional development opportunities, and comprehensive member benefits.
+        </p>
+
+        <div class="mt-8" data-aos="fade-up" data-aos-delay="200">
+            <a href="{% url 'register' %}"
+               class="bg-[color:#800000] text-white font-semibold py-3 px-8 rounded-full text-lg shadow-lg 
+                      transition duration-300 ease-in-out transform hover:bg-yellow-500 hover:scale-105 hover:animate-glow-bounce">
+                Register Now!
+            </a>
+        </div>
+    </div>
+<!--END Join FTA-->
+</div>
+
+
+{% endblock %}
+
+{% block extra_js %}
+<!-- Leaflet for area maps -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  // branches JSON from view
+  const branches = window.branches_data = {{ branches_json|safe }};
+
+  // keep area maps
+  const areaMaps = {};
+
+  // Track open modals to manage body overflow properly
+  let openModals = [];
+
+  // Helper: open dialog by id
+  function openDialogById(id) {
+    const dialog = document.getElementById(id);
+    if (!dialog) return;
+    
+    dialog.showModal(); // Use native dialog method
+    dialog.classList.remove('hidden');
+    
+    // Add to open modals tracking
+    if (!openModals.includes(id)) {
+      openModals.push(id);
+    }
+    
+    // Disable body scroll when any modal is open
+    document.body.style.overflow = 'hidden';
+    
+    // initialize map inside dialog (if present)
+    const mapContainer = dialog.querySelector('[id^="map-area-"]');
+    if (mapContainer && mapContainer.dataset.areaId) {
+      initializeAreaMapIfNeeded(mapContainer);
+    }
+  }
+
+  // Helper: close dialog by id
+  function closeDialogById(id) {
+    const dialog = document.getElementById(id);
+    if (!dialog) return;
+    
+    dialog.close(); // Use native dialog method
+    dialog.classList.add('hidden');
+    
+    // Remove from open modals tracking
+    openModals = openModals.filter(modalId => modalId !== id);
+    
+    // Restore body scroll only when no modals are open
+    if (openModals.length === 0) {
+      document.body.style.overflow = '';
+    }
+  }
+
+  // Close all modals and restore scroll
+  function closeAllModals() {
+    document.querySelectorAll('dialog').forEach(dialog => {
+      dialog.close();
+      dialog.classList.add('hidden');
+    });
+    document.getElementById('branchDetailsModal')?.classList.add('hidden');
+    openModals = [];
+    document.body.style.overflow = '';
+  }
+
+  // Event delegation: open & close controls
+  document.addEventListener('click', function (e) {
+    // show-modal buttons
+    const showBtn = e.target.closest('[command="show-modal"]');
+    if (showBtn) {
+      e.preventDefault();
+      const dialogId = showBtn.getAttribute('commandfor');
+      openDialogById(dialogId);
+      return;
+    }
+
+    // close buttons (command="close")
+    const closeBtn = e.target.closest('[command="close"]');
+    if (closeBtn) {
+      e.preventDefault();
+      const dialogId = closeBtn.getAttribute('commandfor');
+      closeDialogById(dialogId);
+      return;
+    }
+
+    // backdrop click: close the parent dialog
+    const backdrop = e.target.closest('[data-backdrop]');
+    if (backdrop) {
+      const parentDialog = backdrop.closest('dialog');
+      if (parentDialog && parentDialog.id) {
+        closeDialogById(parentDialog.id);
+      }
+      return;
+    }
+
+    // clicking a dialog element's backdrop area (if you click the dialog itself)
+    const clickedDialog = e.target.closest('dialog');
+    if (clickedDialog && e.target === clickedDialog) {
+      // treat clicking the dialog container itself as backdrop click
+      closeDialogById(clickedDialog.id);
+    }
+  });
+
+  // Close on ESC - improved version
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      // If branch details modal is open, close it first
+      const branchModal = document.getElementById('branchDetailsModal');
+      if (branchModal && !branchModal.classList.contains('hidden')) {
+        branchModal.classList.add('hidden');
+        // Don't restore body scroll here - main modal might still be open
+        return;
+      }
+      
+      // Otherwise close the top-most dialog
+      if (openModals.length > 0) {
+        const lastModalId = openModals[openModals.length - 1];
+        closeDialogById(lastModalId);
+      }
+    }
+  });
+
+  // Branch details handlers (delegated)
+  document.addEventListener('click', function (e) {
+    const openBranchBtn = e.target.closest('.open-branch-details');
+    if (openBranchBtn) {
+      e.stopPropagation();
+      openBranchDetails(openBranchBtn.dataset.branchId);
+      return;
+    }
+    const viewOnMapBtn = e.target.closest('.view-branch-map');
+    if (viewOnMapBtn) {
+      e.stopPropagation();
+      const lat = parseFloat(viewOnMapBtn.dataset.lat);
+      const lng = parseFloat(viewOnMapBtn.dataset.lng);
+      const areaDialog = viewOnMapBtn.closest('dialog');
+      if (!isNaN(lat) && !isNaN(lng) && areaDialog) {
+        const mapContainer = areaDialog.querySelector('#map-area-' + areaDialog.id.replace('dialog-',''));
+        initializeAreaMapIfNeeded(mapContainer, [lat, lng]);
+      } else {
+        openBranchDetails(viewOnMapBtn.dataset.branchId);
+      }
+      return;
+    }
+  });
+
+  // Branch details modal close
+  document.getElementById('branchDetailsClose')?.addEventListener('click', function () {
+    document.getElementById('branchDetailsModal').classList.add('hidden');
+    // Don't restore body scroll here - main modal might still be open
+  });
+  
+  document.getElementById('branchDetailsModal')?.addEventListener('click', function (e) {
+    if (e.target.id === 'branchDetailsModal') {
+      document.getElementById('branchDetailsModal').classList.add('hidden');
+      // Don't restore body scroll here - main modal might still be open
+    }
+  });
+
+  // ========== Map support functions ==========
+  function initializeAreaMapIfNeeded(container, focusCoords=null) {
+    if (!container) return;
+    if (container.classList.contains('hidden')) container.classList.remove('hidden');
+    const areaId = container.dataset.areaId;
+    if (!areaId) return;
+    if (areaMaps[areaId]) {
+      if (focusCoords && areaMaps[areaId].map) areaMaps[areaId].map.setView(focusCoords, 13);
+      return;
+    }
+
+    const map = L.map(container, { zoomControl: true }).setView([-17.7134, 178.0650], 5.2);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18,
+      attribution: '© OpenStreetMap contributors'
+    }).addTo(map);
+
+    const group = L.layerGroup().addTo(map);
+    branches.filter(b => String(b.area_id) === String(areaId)).forEach(b => {
+      if (b.lat == null || b.lng == null) return;
+      const m = L.marker([b.lat, b.lng]).addTo(group);
+      m.bindPopup(`<strong>${escapeHtml(b.name)}</strong><br/><small>${escapeHtml(b.address || '')}</small>`);
+      m.on('click', () => openBranchDetails(b.id));
+    });
+
+    areaMaps[areaId] = { map, group, container };
+    if (focusCoords) map.setView(focusCoords, 13, { animate: true });
+  }
+
+  function openBranchDetails(branchId) {
+    const branchObj = branches.find(b => String(b.id) === String(branchId));
+    const container = document.getElementById('branchDetailsContent');
+    if (!branchObj) {
+      container.innerHTML = '<div class="text-sm text-gray-500">Branch details not available.</div>';
+    } else {
+      let repsHtml = '';
+      if (branchObj.reps && branchObj.reps.length) {
+        repsHtml = '<h4 class="font-semibold">Representatives</h4><ul class="mt-2 space-y-2 text-sm">';
+        branchObj.reps.forEach(r => {
+          repsHtml += `<li><div class="font-medium">${escapeHtml(r.name)}</div>`;
+          if (r.role) repsHtml += `<div class="text-xs text-gray-500">${escapeHtml(r.role)}</div>`;
+          if (r.phone) repsHtml += `<div class="mt-1"><a href="tel:${escapeHtml(r.phone)}" class="text-blue-600">${escapeHtml(r.phone)}</a></div>`;
+          if (r.email) repsHtml += `<div><a href="mailto:${escapeHtml(r.email)}" class="text-blue-600">${escapeHtml(r.email)}</a></div>`;
+          repsHtml += '</li>';
+        });
+        repsHtml += '</ul>';
+      } else {
+        repsHtml = '<div class="text-sm text-gray-500">No reps listed for this branch.</div>';
+      }
+
+      container.innerHTML = `
+        <h3 class="text-lg font-semibold">${escapeHtml(branchObj.name)}</h3>
+        ${branchObj.address ? `<div class="text-xs text-gray-500 mb-2">${escapeHtml(branchObj.address)}</div>` : ''}
+        ${repsHtml}
+      `;
+    }
+    document.getElementById('branchDetailsModal').classList.remove('hidden');
+  }
+
+  function escapeHtml(s) {
+    if (!s) return '';
+    return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+  }
+
+}); // DOMContentLoaded
+
+
+/* EVENTS */
+document.addEventListener("DOMContentLoaded", function () {
+  // Select all event cards
+  const eventCards = document.querySelectorAll(".event-card");
+
+  eventCards.forEach(card => {
+    card.addEventListener("click", function () {
+      const eventId = card.getAttribute("data-event-id");
+      const modal = document.getElementById("modal-" + eventId);
+      if (modal) {
+        modal.classList.remove("hidden");
+        document.body.style.overflow = "hidden"; // prevent background scroll
+      }
+    });
+  });
+
+  // Close modal on "X" button click
+  document.querySelectorAll(".close-modal").forEach(btn => {
+    btn.addEventListener("click", function () {
+      const modal = btn.closest("[id^='modal-']");
+      if (modal) {
+        modal.classList.add("hidden");
+        document.body.style.overflow = "";
+      }
+    });
+  });
+
+  // Close modal when clicking outside the modal box
+  document.querySelectorAll("[id^='modal-']").forEach(modal => {
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal) {
+        modal.classList.add("hidden");
+        document.body.style.overflow = "";
+      }
+    });
+  });
+});
+
+</script>
+
+
+{% endblock %}

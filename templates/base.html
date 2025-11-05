@@ -1,0 +1,293 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fijian Teachers Association</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lato&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="//unpkg.com/alpinejs" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <link href="{% static 'css/styles.css' %}" rel="stylesheet">
+
+
+    {# 🧩 This block allows CKEditor and other form media to inject their JS/CSS here #}
+    {% block extra_head %}{% endblock %}
+
+</head>
+<body class="font-sans">
+  
+    <!-- Navigation -->
+<nav class="bg-white shadow-md sticky top-0 z-50" x-data="{ mobileOpen: false }">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16">
+
+      <!-- Logo + Title -->
+      <a href="{% url 'home' %}" class="flex items-center space-x-3 hover:opacity-80 transition-opacity duration-200">
+        <img class="h-12 w-auto" src="{% static 'FTALogo.png' %}" alt="FTA Logo">
+        <span class="text-xl font-bold maroon-text tracking-wide">Fijian Teachers Association</span>
+      </a>
+
+      <!-- Desktop Menu -->
+      <div class="hidden md:flex items-center space-x-4">
+
+        <!-- Home -->
+        <a href="{% url 'home' %}"
+           class="relative inline-flex items-center gap-3 px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 transition duration-150
+                  {% if request.resolver_match.url_name == 'home' %}bg-gray-200 text-[#800000] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-[#800000]{% endif %}">
+          <i class="fas fa-home text-[#800000] text-base"></i>
+          <span>Home</span>
+        </a>
+
+        <!-- About (with dropdown) -->
+        <div class="relative group">
+          <a href="{% url 'about' %}"
+             class="relative inline-flex gap-3 px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 transition duration-150
+                    {% if request.resolver_match.url_name == 'about' or request.resolver_match.url_name == 'services' or request.resolver_match.url_name == 'resources' %}bg-gray-200 text-[#800000] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-[#800000]{% endif %}">
+            <i class="fas fa-info-circle text-[#800000] text-base"></i>
+            <span>About Us</span>
+            <i class="fas fa-chevron-down text-xs transition-transform duration-200 ml-1"></i>
+          </a>
+
+          <div
+            class="absolute left-0 mt-2 w-56 bg-white rounded-xl shadow-lg ring-1 ring-black ring-opacity-5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transform -translate-y-1 group-hover:translate-y-0 transition-all duration-200 z-50"
+            role="menu">
+            <a href="{% url 'services' %}"
+               class="flex gap-3 px-4 py-3 text-sm text-gray-700 hover:bg-[#800000] hover:text-white rounded-t-xl transition duration-150 {% if request.resolver_match.url_name == 'services' %}bg-[#800000] text-white{% endif %}">
+              <i class="fas fa-concierge-bell text-sm"></i>
+              <div>
+                <div class="font-medium">Our Services</div>
+                <div class="text-xs text-gray-400">What we offer</div>
+              </div>
+            </a>
+            <a href="{% url 'resources' %}"
+               class="flex gap-3 px-4 py-3 text-sm text-gray-700 hover:bg-[#800000] hover:text-white rounded-b-xl transition duration-150 {% if request.resolver_match.url_name == 'resources' %}bg-[#800000] text-white{% endif %}">
+              <i class="fas fa-book-open text-sm"></i>
+              <div>
+                <div class="font-medium">Our Resources</div>
+                <div class="text-xs text-gray-400">Guides & downloads</div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- News -->
+        <a href="{% url 'news:news_list' %}"
+           class="relative inline-flex items-center gap-3 px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-200 transition duration-150
+                  {% if request.resolver_match.app_name == 'news' or request.resolver_match.url_name == 'news_list' %}bg-gray-100 text-[#800000] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-[#800000]{% endif %}">
+          <i class="fas fa-newspaper text-[#800000] text-base"></i>
+          <span>News</span>
+        </a>
+
+        <!-- Contact -->
+        <a href="{% url 'contact' %}"
+           class="relative inline-flex items-center gap-3 px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-200 transition duration-150
+                  {% if request.resolver_match.url_name == 'contact' %}bg-gray-100 text-[#800000] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-[#800000]{% endif %}">
+          <i class="fas fa-envelope text-[#800000] text-base"></i>
+          <span>Contact</span>
+        </a>
+
+        {% if user.is_authenticated %}
+          <!-- Dashboard -->
+          <a href="{% url 'dashboard' %}"
+             class="bg-[#FFDF01] rounded-md relative inline-flex items-center gap-3 px-3 py-2 text-sm font-medium text-gray-900 hover:bg-[#800000] hover:text-white transition duration-150
+                    {% if 'dashboard' in request.resolver_match.url_name %} bg-[#FFDF01] rounded-md text-[#800000] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-[#800000]{% endif %}">
+            <i class="fas fa-tachometer-alt text-[#800000] text-base"></i>
+            <span>Dashboard</span>
+          </a>
+          <!-- Logout -->
+          <a href="{% url 'logout' %}"
+             class="bg-[#800000] px-4 py-2 rounded-md text-sm font-medium text-white transition-colors duration-200">
+            <i class="fas fa-sign-out-alt mr-2"></i> Logout
+          </a>
+        {% endif %}
+
+      </div>
+
+      <!-- Right-side actions for desktop -->
+      <div class="hidden md:flex items-center space-x-4">
+        {% if user.is_authenticated %}
+          <span class="text-sm text-gray-600">Bula, {{ user.get_full_name|default:user.username }}</span>
+        {% else %}
+          <a href="{% url 'login' %}" class="bg-[#800000] hover:bg-[#600000] px-4 py-2 rounded-md text-sm font-medium text-white transition-colors duration-200">
+            <i class="fas fa-sign-in-alt mr-2"></i> Login
+          </a>
+          <a href="{% url 'register' %}" class="bg-[#800000] hover:bg-[#600000] px-4 py-2 rounded-md text-sm font-medium text-white transition-colors duration-200">
+            <i class="fas fa-user-plus mr-2"></i> Register Now!
+          </a>
+        {% endif %}
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <div class="md:hidden flex items-center">
+        <button @click="mobileOpen = !mobileOpen" class="p-2 rounded-md text-gray-600 hover:text-[color:#800000] hover:bg-gray-100 focus:outline-none">
+          <template x-if="!mobileOpen">
+            <i data-feather="menu" class="w-6 h-6"></i>
+          </template>
+          <template x-if="mobileOpen">
+            <i data-feather="x" class="w-6 h-6"></i>
+          </template>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <div x-show="mobileOpen" x-transition class="md:hidden">
+    <div class="bg-white border-t border-gray-200 shadow-inner">
+      <div class="px-4 py-4 space-y-2">
+
+        <!-- Home -->
+        <a href="{% url 'home' %}"
+           class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-100 transition-colors {% if request.resolver_match.url_name == 'home' %}bg-gray-100 text-[#800000]{% endif %}">
+          <i class="fas fa-home text-[#800000]"></i>
+          <span>Home</span>
+        </a>
+
+        <!-- About with collapsible submenu -->
+        <div x-data="{ open: false }" class="space-y-1">
+          <button @click="open = !open" class="w-full flex items-center justify-between gap-3 px-3 py-2 rounded-lg hover:bg-gray-100 transition-colors">
+            <div class="flex items-center gap-3">
+              <i class="fas fa-info-circle text-[#800000]"></i>
+              <span>About Us</span>
+            </div>
+            <i :class="open ? 'fa-chevron-up' : 'fa-chevron-down'" class="fas text-gray-500"></i>
+          </button>
+
+          <div x-show="open" x-transition class="pl-8 pr-3 space-y-1">
+            <a href="{% url 'services' %}" class="block px-3 py-2 rounded-md text-sm hover:bg-gray-100 {% if request.resolver_match.url_name == 'services' %}bg-gray-100 text-[#800000]{% endif %}">
+              <i class="fas fa-concierge-bell mr-2 text-xs"></i> Our Services
+            </a>
+            <a href="{% url 'resources' %}" class="block px-3 py-2 rounded-md text-sm hover:bg-gray-100 {% if request.resolver_match.url_name == 'resources' %}bg-gray-100 text-[#800000]{% endif %}">
+              <i class="fas fa-book-open mr-2 text-xs"></i> Our Resources
+            </a>
+          </div>
+        </div>
+
+        <!-- News -->
+        <a href="{% url 'news:news_list' %}" class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-100 transition-colors {% if request.resolver_match.app_name == 'news' or request.resolver_match.url_name == 'news_list' %}bg-gray-100 text-[#800000]{% endif %}">
+          <i class="fas fa-newspaper text-[#800000]"></i>
+          <span>News</span>
+        </a>
+
+        <!-- Contact -->
+        <a href="{% url 'contact' %}" class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-100 transition-colors {% if request.resolver_match.url_name == 'contact' %}bg-gray-100 text-[#800000]{% endif %}">
+          <i class="fas fa-envelope text-[#800000]"></i>
+          <span>Contact</span>
+        </a>
+
+        <!-- Dashboard (auth-only) -->
+        {% if user.is_authenticated %}
+          <a href="{% url 'dashboard' %}" class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-100 transition-colors {% if 'dashboard' in request.resolver_match.url_name %}bg-gray-100 text-[#800000]{% endif %}">
+            <i class="fas fa-tachometer-alt text-[#800000]"></i>
+            <span>Dashboard</span>
+          </a>
+
+          <!-- Sign out -->
+          <a href="{% url 'logout' %}" class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-100 transition-colors">
+            <i class="fas fa-sign-out-alt text-[#800000]"></i>
+            <span>Logout</span>
+          </a>
+        {% else %}
+          <a href="{% url 'login' %}" class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-100 transition-colors">
+            <i class="fas fa-sign-in-alt text-[#800000]"></i>
+            <span>Login</span>
+          </a>
+          <a href="{% url 'register' %}" class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-100 transition-colors">
+            <i class="fas fa-user-plus text-[#800000]"></i>
+            <span>Register</span>
+          </a>
+        {% endif %}
+
+      </div>
+    </div>
+  </div>
+</nav>
+
+    <!-- Main Content -->
+  <main class="flex-grow">
+    {% block content %}{% endblock %}
+  </main>
+
+ <!-- Footer -->
+    <footer class="maroon-bg text-white">
+  <div class="max-w-7xl mx-auto py-5 px-4 sm:px-6 lg:px-8">
+
+    <!-- Facebook Link with Big Logo -->
+    <div class="text-center mb-5">
+      <a href="https://www.facebook.com/groups/fijianteachers/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center text-[#FFD700] hover:text-yellow-400 transition-colors duration-200">
+        <!-- Facebook SVG Icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mr-2" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M22.675 0h-21.35C.598 0 0 .598 0 1.337v21.326C0 23.403.598 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.894-4.788 4.66-4.788 1.325 0 2.462.099 2.795.143v3.24l-1.918.001c-1.504 0-1.796.715-1.796 1.763v2.312h3.587l-.467 3.622h-3.12V24h6.116c.728 0 1.324-.598 1.324-1.337V1.337C24 .598 23.403 0 22.675 0z"/>
+        </svg>
+        <span class="text-xl font-semibold">Check us out on our Facebook page</span>
+      </a>
+    </div>
+
+    <div class="mt-5 pt-4 text-center text-sm">
+      <p class="text-[#FFD700]">&copy; {% now "Y" %} Fijian Teachers Association. All rights reserved.</p>
+      <p class="text-white">
+        DEVELOPED BY 
+        <a href="https://faithtech.pythonanywhere.com/" target="_blank" rel="noopener noreferrer" class="text-[#FFD700] hover:underline hover:text-yellow-400 transition-colors duration-200">
+          FAITH TECHNOLOGY
+        </a>
+      </p>
+    </div>
+    
+  </div>
+</footer>
+
+<script>
+    (() => {
+  // ===== INIT LIBRARIES =====
+  const initLibraries = () => {
+    if (typeof AOS !== "undefined") AOS.init();
+    if (typeof feather !== "undefined") feather.replace();
+  };
+
+  // ===== MOBILE MENU TOGGLE =====
+  const initMobileMenu = () => {
+    const menuToggle = document.getElementById("menu-toggle");
+    const mobileMenu = document.getElementById("mobile-menu");
+
+    if (!menuToggle || !mobileMenu) return;
+
+    const updateIcon = () => {
+      if (mobileMenu.classList.contains("hidden")) {
+        menuToggle.innerHTML = feather.icons["menu"].toSvg();
+      } else {
+        menuToggle.innerHTML = feather.icons["x"].toSvg();
+      }
+      feather.replace();
+    };
+
+    menuToggle.addEventListener("click", () => {
+      mobileMenu.classList.toggle("hidden");
+      updateIcon();
+    });
+
+    // Initialize icon on page load
+    updateIcon();
+  };
+
+  // ===== DOM READY =====
+  document.addEventListener("DOMContentLoaded", () => {
+    initLibraries();
+    initMobileMenu();
+  });
+})();
+</script>
+
+{% block extra_js %}{% endblock %}
+
+</body>
+</html>

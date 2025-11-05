@@ -1,0 +1,360 @@
+
+        .hero-bg {
+            position: relative;
+            background: center/cover no-repeat;
+            background: fixed;  
+          }
+
+            .hero-bg::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.2); /* subtle white layer to brighten */
+            mix-blend-mode: screen;
+            z-index: 0;
+            }
+
+            .hero-bg > * {
+            position: relative;
+            z-index: 1;
+            }
+            .hero-bg1 {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('http://static.photos/education/1200x630/5');
+            background-size: cover;
+            background-position: center;
+        }
+        .hero-bg2 {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://huggingface.co/spaces/lraduva/fta-website-test/resolve/main/images/481260197_621102504212285_1133232089553673128_n.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+         .hero-bg2::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.2); /* subtle white layer to brighten */
+            mix-blend-mode: screen;
+            z-index: 0;
+            }
+
+            .hero-bg2 > * {
+            position: relative;
+            z-index: 1;
+            }
+        .hero-bg3 {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://huggingface.co/spaces/lraduva/fta-website-test/resolve/main/images/Member_Services.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+        .maroon-bg {
+            background-color: #800000;
+        }
+        .maroon-text {
+            color: #800000;
+        }
+        .gold-text {
+            color: #FFD700;
+        }
+
+        @import url(//fonts.googleapis.com/css?family=Lato:300:400);
+
+body {
+  margin:0;
+}
+
+h1 {
+  font-family: 'Lato', sans-serif;
+  font-weight:300;
+  letter-spacing: 2px;
+  font-size:48px;
+}
+p {
+  font-family: 'Lato', sans-serif;
+  letter-spacing: 1px;
+  font-size:14px;
+  color: #333333;
+}
+
+.header {
+  position:relative;
+  text-align:center;
+  background: linear-gradient(60deg, rgba(84,58,183,1) 0%, rgba(0,172,193,1) 100%);
+  color:white;
+}
+.logo {
+  width:50px;
+  fill:white;
+  padding-right:15px;
+  display:inline-block;
+  vertical-align: middle;
+}
+
+.inner-header {
+  height:65vh;
+  width:100%;
+  margin: 0;
+  padding: 0;
+}
+
+.flex { /*Flexbox for containers*/
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.waves {
+  position:relative;
+  width: 100%;
+  height:15vh;
+  margin-bottom:-7px; /*Fix for safari gap*/
+  min-height:100px;
+  max-height:150px;
+}
+
+.content {
+  position:relative;
+  height:20vh;
+  text-align:center;
+  background-color: white;
+}
+
+/* Animation */
+
+.parallax > use {
+  animation: move-forever 25s cubic-bezier(.55,.5,.45,.5)     infinite;
+}
+.parallax > use:nth-child(1) {
+  animation-delay: -2s;
+  animation-duration: 7s;
+}
+.parallax > use:nth-child(2) {
+  animation-delay: -3s;
+  animation-duration: 10s;
+}
+.parallax > use:nth-child(3) {
+  animation-delay: -4s;
+  animation-duration: 13s;
+}
+.parallax > use:nth-child(4) {
+  animation-delay: -5s;
+  animation-duration: 20s;
+}
+@keyframes move-forever {
+  0% {
+   transform: translate3d(-90px,0,0);
+  }
+  100% { 
+    transform: translate3d(85px,0,0);
+  }
+}
+/*Shrinking for mobile*/
+@media (max-width: 768px) {
+  .waves {
+    height:40px;
+    min-height:40px;
+  }
+  .content {
+    height:30vh;
+  }
+  h1 {
+    font-size:24px;
+  }
+}
+
+
+/* Desktop navigation links */
+.nav-link {
+  position: relative;
+  color: #4b5563; /* gray-700 */
+  font-weight: 500;
+  padding: 0.5rem 0.75rem;
+  transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #800000; /* maroon */
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  left: 0;
+  bottom: 0;
+  background-color: #800000;
+  transition: width 0.3s ease-in-out;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.nav-link.active {
+  color: #800000;
+  font-weight: 600;
+}
+
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* Mobile navigation links */
+.mobile-link {
+  display: block;
+  padding: 0.75rem 1rem;
+  color: #4b5563;
+  font-weight: 500;
+  border-radius: 0.375rem;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.mobile-link:hover {
+  background-color: #f3f4f6; /* gray-100 */
+  color: #800000; /* maroon */
+}
+
+.mobile-link.active {
+  background-color: #800000;
+  color: white;
+}
+
+/* Wave animation */
+/* === Maroon Wave Animation === */
+
+/* Make the wave background subtle */
+.waves {
+  position: relative;
+  width: 100%;
+  height: 15vh;
+  margin-bottom: -7px;
+  min-height: 100px;
+  max-height: 150px;
+}
+
+/* Animate the waves */
+.parallax > use {
+  animation: moveMaroonWave 25s cubic-bezier(.55, .5, .45, .5) infinite;
+}
+
+.parallax > use:nth-child(1) {
+  animation-delay: -2s;
+  animation-duration: 10s;
+}
+
+.parallax > use:nth-child(2) {
+  animation-delay: -3s;
+  animation-duration: 15s;
+}
+
+.parallax > use:nth-child(3) {
+  animation-delay: -4s;
+  animation-duration: 20s;
+}
+
+.parallax > use:nth-child(4) {
+  animation-delay: -5s;
+  animation-duration: 25s;
+}
+
+/* Define the movement animation */
+@keyframes moveMaroonWave {
+  0% {
+    transform: translate3d(-90px, 0, 0);
+  }
+  100% {
+    transform: translate3d(85px, 0, 0);
+  }
+}
+
+
+ /* Keyframes for bounce + glow effect */
+  @keyframes glow-bounce {
+    0%, 100% {
+      transform: scale(1);
+      box-shadow: 0 0 10px rgba(239, 255, 14, 0.466);
+    }
+    25% {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(50, 85, 161, 0.7);
+    }
+    50% {
+      transform: scale(1.1);
+      box-shadow: 0 0 30px rgba(166, 171, 245, 0.9);
+    }
+    75% {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(236, 232, 232, 0.7);
+    }
+  }
+
+  .hover\:animate-glow-bounce:hover {
+    animation: glow-bounce 1s ease-in-out infinite;
+  }
+
+  /* SERVICE BEFORE SELF ANIMATE */
+  .typewriter {
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 3px solid gold;
+    animation: typing 15s steps(17, end), blink 10s step-end infinite alternate;
+  }
+
+  @keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+
+  @keyframes blink {
+    50% { border-color: transparent; }
+  }
+
+  /* Smooth entrance for the heading */
+  @keyframes hero-pop {
+    0% { opacity: 0; transform: scale(0.9); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+
+  .animate-hero {
+    animation: hero-pop 1s ease-out forwards;
+  }
+
+  /* WELCOME ANIMATION */
+  /* Shimmer + subtle pulse effect for gold text */
+  @keyframes shimmer {
+    0% { background-position: -200px 0; transform: scale(1); }
+    50% { background-position: 200px 0; transform: scale(1.05); }
+    100% { background-position: -200px 0; transform: scale(1); }
+  }
+
+  .animate-shimmer-pulse {
+    display: inline-block;
+    background: linear-gradient(
+      90deg,
+      #FFD700,
+      #fff8b3,
+      #FFD700,
+      #ffea70
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 3s ease-in-out infinite;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+  }
+
+  /* GLOW FOR CARDS */
+
+  .bg-maroon {
+  background-color: #800000;
+  background-image: radial-gradient(circle at top left, #991b1b, #4a0000);
+}
+/* EVENTS */
+.modal-show {
+    animation: fadeIn 1.0s ease-out;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }

@@ -1,0 +1,273 @@
+{% extends 'base.html' %}
+
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative hero-bg3 bg-cover bg-center text-center text-white overflow-hidden">
+
+        <!-- Overlay for better text contrast -->
+        <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+
+        <!-- Floating Search (Top Right Corner) -->
+        <div class="absolute top-6 right-8 z-20 w-72" data-aos="fade-left">
+        <form class="relative">
+            <input 
+            type="search"
+            class="w-full py-2 pl-4 pr-10 rounded-full bg-white bg-opacity-90 text-gray-800 placeholder-gray-500 focus:outline-none focus:ring-4 focus:ring-[color:#800000] transition"
+            placeholder="Search the site...">
+            <button type="submit" class="absolute right-3 top-2.5 text-[color:#800000] hover:text-red-900 transition">
+            <i data-feather="search"></i>
+            </button>
+        </form>
+        </div>
+    <!-- Content -->
+    <div class="relative z-10 container mx-auto px-6 py-32 flex flex-col items-center justify-center">
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-4 animate-hero"
+            data-aos="fade-down">
+        
+            <span class="text-[color:#FFD700] animate-shimmer-pulse">Contact Us</span>
+        </h1>
+        <p class="text-lg sm:text-xl text-gray-200 max-w-3xl mx-auto mb-6" data-aos="fade-up">
+          Reach out to us for any inquiries or support.
+        </p>
+
+        <p class="text-xl italic font-semibold gold-text mb-10 typewriter"
+            data-aos="fade-up" data-aos-delay="100">
+            “Service Before Self”
+        </p>
+      
+    </div>
+
+    <!-- Maroon Waves -->
+    <svg class="waves absolute bottom-0 left-0 w-full" xmlns="http://www.w3.org/2000/svg"
+      xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 24 150 28"
+      preserveAspectRatio="none" shape-rendering="auto">
+
+      <defs>
+        <linearGradient id="maroonGradient" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#800000" />   <!-- Dark maroon -->
+          <stop offset="100%" stop-color="#800000" /> <!-- Light maroon -->
+        </linearGradient>
+        <path id="gentle-wave"
+          d="M-160 44c30 0 58-18 88-18s58 18 88 18 58-18 88-18 58 18 88 18v44h-352z" />
+      </defs>
+
+      <g class="parallax">
+        <use xlink:href="#gentle-wave" x="48" y="0" fill="url(#maroonGradient)" opacity="0.7" />
+        <use xlink:href="#gentle-wave" x="48" y="3" fill="url(#maroonGradient)" opacity="0.5" />
+        <use xlink:href="#gentle-wave" x="48" y="5" fill="url(#maroonGradient)" opacity="0.3" />
+        <use xlink:href="#gentle-wave" x="48" y="7" fill="url(#maroonGradient)" opacity="1" />
+      </g>
+    </svg>
+</section>
+    <!-- Contact Content -->
+    <div class="py-12 maroon-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h2 class="text-base gold-text font-semibold tracking-wide uppercase">Get in touch with us</h2>
+                <h1 class="mt-2 text-3xl leading-8 font-extrabold tracking-tight gold-text sm:text-4xl">
+                    How to Reach Us
+                </h1>
+            </div>
+
+            <div class="flex justify-center mt-5">
+              <a href="{% url 'staff_members:team' %}"
+                class="bg-[color:#800000] text-white font-semibold py-3 px-8 rounded-full text-lg shadow-lg 
+                        transition duration-300 ease-in-out transform hover:bg-yellow-500 hover:scale-105 hover:animate-glow-bounce"
+                data-aos="fade-up" data-aos-delay="200">
+                Contact our Executive Team
+              </a>
+            </div>
+
+            <!-- Office Location Section -->
+            <div class="mt-10 flex justify-center" data-aos="fade-left">
+                <div class="max-w-md w-full bg-white p-8 rounded-2xl shadow-lg border border-gray-100 hover:shadow-xl transition-shadow duration-300">
+                    <h3 class="text-2xl font-bold text-[#800000] mb-6 text-center">
+                    Visit Our Office
+                    </h3>
+                    <div class="flex items-start space-x-4">
+                    <div class="flex-shrink-0 bg-[#800000]/10 p-3 rounded-full">
+                        <i data-feather="map-pin" class="w-6 h-6 text-[#800000]"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-xl maroon-text semibold">Headquarters Address</h4>
+                        <p class="mt-1 text-xl maroon-text leading-relaxed">
+                        68 Knollys Street, Suva, Fiji
+                        </p>
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+<!-- Contact Info Section -->
+<section class="mt-20 px-6 md:px-16 lg:px-24" data-aos="fade-up">
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+
+    <!-- FTA Main Office -->
+    <div class="bg-white p-10 rounded-2xl shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300 text-center">
+      <h3 class="text-2xl font-bold text-[#800000] mb-8 tracking-wide">FTA Main Office</h3>
+
+      <!-- Address -->
+      <div class="mb-10">
+        <div class="flex justify-center mb-4">
+          <div class="bg-[#800000]/10 p-4 rounded-full">
+            <i data-feather="map-pin" class="w-7 h-7 text-[#800000]"></i>
+          </div>
+        </div>
+        <h4 class="text-lg font-semibold text-gray-900 mb-1">Headquarters Address</h4>
+        <p class="text-gray-600 leading-relaxed">68 Knollys Street, Suva, Fiji</p>
+      </div>
+
+      <!-- Phone -->
+      <div class="mb-10">
+        <div class="flex justify-center mb-4">
+          <div class="bg-[#800000]/10 p-4 rounded-full">
+            <i data-feather="phone" class="w-7 h-7 text-[#800000]"></i>
+          </div>
+        </div> 
+        <h4 class="text-lg font-semibold text-gray-900 mb-1">Office Phone</h4>
+        <p class="text-gray-600 leading-relaxed">(+679) 331 5099</p>
+        <p class="text-gray-600 leading-relaxed">(+679) 9921113 / 7084299</p>
+        <p class="text-gray-500 text-sm mt-1">Mon – Fri, 8:00am – 4:30pm</p>
+      </div>
+
+      <!-- Email -->
+      <div class="mb-8">
+        <div class="flex justify-center mb-4">
+          <div class="bg-[#800000]/10 p-4 rounded-full">
+            <i data-feather="mail" class="w-7 h-7 text-[#800000]"></i>
+          </div>
+        </div>
+        <h4 class="text-lg font-semibold text-gray-900 mb-1">Official Email</h4>
+        <p class="text-gray-600 leading-relaxed">info@fta.org.fj</p>
+        <p class="text-gray-500 text-sm mt-1">We’ll reply within 24 hours</p>
+      </div>
+
+      <!-- Facebook Link -->
+      <a href="https://www.facebook.com/groups/fijianteachers" target="_blank"
+         class="inline-flex items-center justify-center bg-[#800000] text-white px-6 py-3 rounded-full font-semibold text-base shadow-md hover:bg-yellow-500 hover:scale-105 transform transition duration-300">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mr-2 fill-current" viewBox="0 0 24 24"><path d="M22.676 0H1.326C.593 0 0 .593 0 1.326v21.348C0 23.407.593 24 1.326 24h11.495V14.706h-3.13v-3.62h3.13V8.413c0-3.1 1.894-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.794.715-1.794 1.763v2.312h3.587l-.467 3.62h-3.12V24h6.116C23.407 24 24 23.407 24 22.674V1.326C24 .593 23.407 0 22.676 0z"/></svg>
+        Facebook
+      </a>
+    </div>
+
+    <!-- FTA Welfare Society Office -->
+    <div class="bg-white p-10 rounded-2xl shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300 text-center">
+      <h3 class="text-2xl font-bold text-[#800000] mb-8 tracking-wide">FTA Welfare Society Office</h3>
+
+      <!-- Address -->
+      <div class="mb-10">
+        <div class="flex justify-center mb-4">
+          <div class="bg-[#800000]/10 p-4 rounded-full">
+            <i data-feather="map-pin" class="w-7 h-7 text-[#800000]"></i>
+          </div>
+        </div>
+        <h4 class="text-lg font-semibold text-gray-900 mb-1">Headquarters Address</h4>
+        <p class="text-gray-600 leading-relaxed">68 Knollys Street, Suva, Fiji</p>
+      </div>
+
+      <!-- Phone -->
+      <div class="mb-10">
+        <div class="flex justify-center mb-4">
+          <div class="bg-[#800000]/10 p-4 rounded-full">
+            <i data-feather="phone" class="w-7 h-7 text-[#800000]"></i>
+          </div>
+        </div>
+        <h4 class="text-lg font-semibold text-gray-900 mb-1">Office Phone</h4>
+        <p class="text-gray-600 leading-relaxed">(+679) 331 4609</p>
+        <p class="text-gray-600 leading-relaxed">(+679) 9921144 / 7084300</p>
+        <p class="text-gray-500 text-sm mt-1">Mon – Fri, 8:00am – 4:30pm</p>
+      </div>
+
+      <!-- Email -->
+      <div class="mb-8">
+        <div class="flex justify-center mb-4">
+          <div class="bg-[#800000]/10 p-4 rounded-full">
+            <i data-feather="mail" class="w-7 h-7 text-[#800000]"></i>
+          </div>
+        </div>
+        <h4 class="text-lg font-semibold text-gray-900 mb-1">Official Email</h4>
+        <p class="text-gray-600 leading-relaxed">ftaws@fta.org.fj</p>
+        <p class="text-gray-500 text-sm mt-1">We’ll reply within 24 hours</p>
+      </div>
+
+      <!-- Facebook Link -->
+      <a href="https://www.facebook.com/groups/fijianteachers" target="_blank"
+         class="inline-flex items-center justify-center bg-[#800000] text-white px-6 py-3 rounded-full font-semibold text-base shadow-md hover:bg-yellow-500 hover:scale-105 transform transition duration-300">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mr-2 fill-current" viewBox="0 0 24 24"><path d="M22.676 0H1.326C.593 0 0 .593 0 1.326v21.348C0 23.407.593 24 1.326 24h11.495V14.706h-3.13v-3.62h3.13V8.413c0-3.1 1.894-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.794.715-1.794 1.763v2.312h3.587l-.467 3.62h-3.12V24h6.116C23.407 24 24 23.407 24 22.674V1.326C24 .593 23.407 0 22.676 0z"/></svg>
+        Facebook
+      </a>
+    </div>
+
+    <!-- FTA Co-operative Thrift Limited -->
+    <div class="bg-white p-10 rounded-2xl shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300 text-center">
+      <h3 class="text-2xl font-bold text-[#800000] mb-8 tracking-wide">FTA Co-operative Thrift Limited</h3>
+
+      <!-- Address -->
+      <div class="mb-10">
+        <div class="flex justify-center mb-4">
+          <div class="bg-[#800000]/10 p-4 rounded-full">
+            <i data-feather="map-pin" class="w-7 h-7 text-[#800000]"></i>
+          </div>
+        </div>
+        <h4 class="text-lg font-semibold text-gray-900 mb-1">Headquarters Address</h4>
+        <p class="text-gray-600 leading-relaxed">68 Knollys Street, Suva, Fiji</p>
+      </div>
+
+      <!-- Phone -->
+      <div class="mb-10">
+        <div class="flex justify-center mb-4">
+          <div class="bg-[#800000]/10 p-4 rounded-full">
+            <i data-feather="phone" class="w-7 h-7 text-[#800000]"></i>
+          </div>
+        </div>
+        <h4 class="text-lg font-semibold text-gray-900 mb-1">Office Phone</h4>
+        <p class="text-gray-600 leading-relaxed">(+679) 331 8157</p>
+        <p class="text-gray-600 leading-relaxed">(+679) 8927100 / 7194596</p>
+        <p class="text-gray-500 text-sm mt-1">Mon – Fri, 8:00am – 4:30pm</p>
+      </div>
+
+      <!-- Email -->
+      <div class="mb-8">
+        <div class="flex justify-center mb-4">
+          <div class="bg-[#800000]/10 p-4 rounded-full">
+            <i data-feather="mail" class="w-7 h-7 text-[#800000]"></i>
+          </div>
+        </div>
+        <h4 class="text-lg font-semibold text-gray-900 mb-1">Official Email</h4>
+        <p class="text-gray-600 leading-relaxed">ftactl@fta.org.fj</p>
+        <p class="text-gray-500 text-sm mt-1">We’ll reply within 24 hours</p>
+      </div>
+
+      <!-- Facebook Link -->
+      <a href="https://www.facebook.com/groups/ftactl" target="_blank"
+         class="inline-flex items-center justify-center bg-[#800000] text-white px-6 py-3 rounded-full font-semibold text-base shadow-md hover:bg-yellow-500 hover:scale-105 transform transition duration-300">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mr-2 fill-current" viewBox="0 0 24 24"><path d="M22.676 0H1.326C.593 0 0 .593 0 1.326v21.348C0 23.407.593 24 1.326 24h11.495V14.706h-3.13v-3.62h3.13V8.413c0-3.1 1.894-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.794.715-1.794 1.763v2.312h3.587l-.467 3.62h-3.12V24h6.116C23.407 24 24 23.407 24 22.674V1.326C24 .593 23.407 0 22.676 0z"/></svg>
+        Facebook
+      </a>
+    </div>
+
+  </div>
+</section>
+
+                    
+<!-- Map Section -->
+<div class="mt-12" data-aos="fade-up">
+  <h3 class="text-2xl font-semibold maroon-text text-center mb-6">Find Us on Map</h3>
+  <div id="map" class="rounded-lg shadow-lg overflow-hidden">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3891.2188489256537!2d178.4319152!3d-18.1453533!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6e17c5ec8c1edbef%3A0x9bbd72790bdbda74!2sFijian%20Teachers%20Association!5e0!3m2!1sen!2sfj!4v1739555400000!5m2!1sen!2sfj"
+      width="100%"
+      height="400"
+      style="border:0;"
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+</div>
+
+        
+
+{% endblock %}

@@ -1,0 +1,406 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Staff Dashboard - FTA{% endblock %}
+
+{% block content %}
+<div class="min-h-screen maroon-bg py-10">
+  <div class="max-w-7xl mx-auto px-4">
+    <!-- Welcome Header -->
+    <div class="rounded-2xl shadow-lg mb-6 overflow-hidden" style="box-shadow: 0 0 0 3px #FFD700, 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);">
+        <div class="bg-gradient-to-r from-[#800000] via-[#8B0000] to-[#4B0000] px-6 py-6">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                  <img src="{% static 'FTALogo.png' %}" alt="FTA" class="h-12 w-auto rounded-md bg-white/10 p-2">
+                  <div>
+                    <h1 class="text-2xl font-bold gold-text">Staff Dashboard</h1>
+                    <p class="gold-text mt-1">Welcome back, {{ user.get_full_name|default:user.username }}!</p>
+                  </div>
+                </div>
+                <div class="gold-text">
+                  <span class="inline-block bg-white/20 px-4 py-2 rounded-full text-sm font-semibold">
+                    {{ user.get_role_display }}
+                    {% if user.is_superuser %}
+                      <span class="ml-1 text-xs">(Superuser)</span>
+                    {% endif %}
+                  </span>
+                </div>
+              </div>
+        </div>
+    </div>
+
+        <!-- Dashboard Stats Section -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+
+            <!-- Total Members -->
+            <div class="bg-gray-200 rounded-xl shadow-lg border border-gray-200 p-6 hover:shadow-xl transition-shadow duration-200">
+                <div class="flex items-center justify-between">                
+                    <div>
+                        <p class="text-l font-medium maroon-text">Total Members</p>
+                        <h3 class="text-2xl font-bold maroon-text mt-1">{{ stats.total_members }}</h3>
+                        <p class="text-xs text-gray-500 mt-1">{{ stats.active_members }} active members</p>
+                        <!-- Sparkline canvas -->
+                        <div class="mt-3">
+                            <canvas id="membersSparkline" height="50" style="width:100%;max-width:220px;"></canvas>
+                        </div>                    
+                    </div>              
+                </div>
+            </div>
+
+            <!-- Pending Approvals -->
+            <div class="bg-gray-200 rounded-xl shadow-lg border border-gray-200 p-6 hover:shadow-xl transition-shadow duration-200">
+                <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-l font-medium maroon-text">Pending Member Approvals</p>
+                    <h3 class="text-2xl font-bold maroon-text mt-1">{{ stats.pending_approvals }}</h3>
+                    <p class="text-xs text-gray-500 mt-1">Awaiting review!</p>
+                </div>
+                </div>
+            </div>
+
+            <!-- Active Tickets -->
+            <div class="bg-gray-200 rounded-xl shadow-lg border border-gray-200 p-6 hover:shadow-xl transition-shadow duration-200">
+                <div class="flex items-center justify-between">
+                <div>
+                        <p class="text-l font-medium maroon-text">Active Tickets</p>
+                        <h3 class="text-2xl font-bold maroon-text mt-1">{{ stats.active_tickets }}</h3>
+                        <p class="text-xs text-gray-500 mt-1">out of {{ stats.total_tickets }} total</p>
+                        <!-- Sparkline canvas -->
+                        <div class="mt-3">
+                            <canvas id="ticketsSparkline" height="50" style="width:100%;max-width:220px;"></canvas>
+                        </div>
+                        <div class="flex items-center gap-2 mt-2">
+                            <span id="ticketsDelta" class="text-sm font-semibold text-gray-600"></span>
+                            <small class="text-xs text-gray-400">vs previous 30 days</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- In-Progress Tickets -->
+            <div class="bg-gray-200 rounded-xl shadow-lg border border-gray-200 p-6 hover:shadow-xl transition-shadow duration-200">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-l font-medium maroon-text tracking-wide">In-Progress Tickets</p>
+                        <h3 class="text-3xl font-bold maroon-text mt-1">{{ stats.in_progress_tickets }}</h3>
+                        <p class="text-xs text-gray-500 mt-1">Currently being handled</p>
+
+                        <!-- Sparkline Chart -->
+                        <div class="mt-3">
+                            <canvas id="inProgressSparkline" height="50" style="width:100%;max-width:220px;"></canvas>
+                        </div>
+
+                        <!-- Trend Percentage -->
+                        <div class="flex items-center gap-2 mt-2">
+                            <span id="inProgressDelta" class="text-sm font-semibold text-gray-600"></span>
+                            <small class="text-xs text-gray-400">vs previous 30 days</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+      <!-- Recent Activity & Quick Actions Side by Side -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+          <!-- Recent Activity -->
+          <div class="bg-gray-200 rounded-2xl shadow-lg border border-gray-200">
+              <div class="px-6 py-4 border-b border-gray-200">
+                  <h2 class="text-lg font-semibold maroon-text">Recent Activity</h2>
+              </div>
+              <div class="p-6">
+                  <div class="space-y-4">
+                      <!-- News Activities -->
+                      {% for news in recent_news %}
+                      <div class="flex items-center gap-3 p-3 rounded-lg border border-blue-200 bg-blue-50">
+                          <div class="flex-shrink-0 w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                              <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9m0 0v12m0 0h6m-6 0h6"/>
+                              </svg>
+                          </div>
+                          <div class="flex-1">
+                              <a href="{% url 'news:news_detail' slug=news.slug %}" class="text-sm font-medium text-gray-900 hover:text-blue-600">
+                                  New article: {{ news.title }}
+                              </a>
+                              <p class="text-xs text-gray-500">{{ news.date_posted|timesince }} ago</p>
+                          </div>
+                      </div>
+                      {% endfor %}
+
+                      <!-- Event Activities -->
+                      {% for event in upcoming_events %}
+                      <div class="flex items-center gap-3 p-3 rounded-lg border border-green-200 bg-green-50">
+                          <div class="flex-shrink-0 w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                              <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                              </svg>
+                          </div>
+                          <div class="flex-1">
+                              <a href="{% url 'events:detail' slug=event.slug %}" class="text-sm font-medium text-gray-900 hover:text-green-600">
+                                  Upcoming event: {{ event.title }}
+                              </a>
+                              <p class="text-xs text-gray-500">{{ event.start|date:"M d, g:i A" }}</p>
+                          </div>
+                      </div>
+                      {% endfor %}
+
+                      {% if not recent_news and not upcoming_events %}
+                      <div class="text-center py-8">
+                          <svg class="w-12 h-12 text-gray-400 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                          </svg>
+                          <p class="text-gray-500 text-sm">No recent activity</p>
+                      </div>
+                      {% endif %}
+                  </div>
+              </div>
+          </div>
+
+          <!-- Quick Actions -->
+          <div class="bg-gray-200 rounded-2xl shadow-lg border border-gray-200">
+              <div class="px-6 py-4 border-b border-gray-200">
+                  <h2 class="text-xl font-semibold maroon-text">Application Dashboards</h2>
+              </div>
+
+              <div class="p-6">
+                  <div class="grid grid-cols-1 gap-4">
+
+                      <!-- Helpdesk Tickets -->
+                      <a href="{% url 'helpdesk:staff_dashboard' %}" 
+                          class="flex items-center gap-4 p-4 rounded-xl border border-[#7b1d1d] bg-[#FFDF01] shadow-sm hover:shadow-lg hover:scale-[1.02] hover:bg-gradient-to-r hover:from-[#7b1d1d] hover:to-[#9b2c2c] transition-all duration-300 group">
+                          <div class="p-3 bg-gray-100 rounded-lg group-hover:bg-white transition-all duration-300">
+                          <i class="fa-solid fa-ticket text-[#7b1d1d] group-hover:text-[#9b2c2c] text-xl"></i>
+                          </div>
+                          <span class="font-semibold text-gray-800 group-hover:text-white transition-all duration-300">
+                          Helpdesk Tickets Dashboard
+                          </span>
+                      </a>
+
+                      <!-- Helpdesk Tickets -->
+                      <a href="{% url 'documents:document_list' %}" 
+                        class="flex items-center gap-4 p-4 rounded-xl border border-[#7b1d1d] bg-[#FFDF01] shadow-sm hover:shadow-lg hover:scale-[1.02] hover:bg-gradient-to-r hover:from-[#7b1d1d] hover:to-[#9b2c2c] transition-all duration-300 group">
+                          <div class="p-3 bg-gray-100 rounded-lg group-hover:bg-white transition-all duration-300">
+                              <i class="fa-solid fa-ticket text-[#7b1d1d] group-hover:text-[#9b2c2c] text-xl"></i>
+                          </div>
+                          <span class="font-semibold text-gray-800 group-hover:text-white transition-all duration-300">
+                              Documents Management Dashboard
+                          </span>
+                      </a>
+                      <!-- News Dashboard -->
+                      <a href="{% url 'news:news_dashboard' %}" 
+                          class="flex items-center gap-4 p-4 rounded-xl border border-[#7b1d1d] bg-[#FFDF01] shadow-sm hover:shadow-lg hover:scale-[1.02] hover:bg-gradient-to-r hover:from-[#7b1d1d] hover:to-[#9b2c2c] transition-all duration-300 group">
+                          <div class="p-3 bg-gray-100 rounded-lg group-hover:bg-white transition-all duration-300">
+                          <i class="fas fa-newspaper text-[#7b1d1d] group-hover:text-[#9b2c2c] text-xl"></i>
+                          </div>
+                          <span class="font-semibold text-gray-800 group-hover:text-white transition-all duration-300">
+                          News Management Dashboard
+                          </span>
+                      </a>
+
+                      <!-- Events Dashboard -->
+                      <a href="{% url 'events:events_dashboard' %}" 
+                          class="flex items-center gap-4 p-4 rounded-xl border border-[#7b1d1d] bg-[#FFDF01] shadow-sm hover:shadow-lg hover:scale-[1.02] hover:bg-gradient-to-r hover:from-[#7b1d1d] hover:to-[#9b2c2c] transition-all duration-300 group">
+                          <div class="p-3 bg-gray-100 rounded-lg group-hover:bg-white transition-all duration-300">
+                          <i class="fas fa-calendar-alt text-[#7b1d1d] group-hover:text-[#9b2c2c] text-xl"></i>
+                          </div>
+                          <span class="font-semibold text-gray-800 group-hover:text-white transition-all duration-300">
+                          Events Management Dashboard
+                          </span>
+                      </a>
+
+                      <!-- Manage Members -->
+                      <a href="{% url 'reps:reps_list' %}" 
+                          class="flex items-center gap-4 p-4 rounded-xl border border-[#7b1d1d] bg-[#FFDF01] shadow-sm hover:shadow-lg hover:scale-[1.02] hover:bg-gradient-to-r hover:from-[#8b0000] hover:to-[#b22222] transition-all duration-300 group">
+                          <div class="p-3 bg-gray-100 rounded-lg group-hover:bg-white transition-all duration-300">
+                          <i class="fa-solid fa-users text-[#8b0000] group-hover:text-[#b22222] text-xl"></i>
+                          </div>
+                          <span class="font-semibold text-gray-800 group-hover:text-white transition-all duration-300">
+                          Area and Branches Representatives 
+                          </span>
+                      </a>
+
+                      <!-- Admin Panel -->
+                      <a href="{% url 'admin:index' %}" target="blank"
+                          class="flex items-center gap-4 p-4 rounded-xl border border-[#7b1d1d] bg-[#FFDF01] shadow-sm hover:shadow-lg hover:scale-[1.02] hover:bg-gradient-to-r hover:from-[#6a1b1b] hover:to-[#8b0000] transition-all duration-300 group">
+                          <div class="p-3 bg-gray-100 rounded-lg group-hover:bg-white transition-all duration-300">
+                          <i class="fa-solid fa-gears text-[#6a1b1b] group-hover:text-[#8b0000] text-xl"></i>
+                          </div>
+                          <span class="font-semibold text-gray-800 group-hover:text-white transition-all duration-300">
+                          FTA Backend Admin Panel
+                          </span>
+                      </a>
+
+                  </div>
+              </div>
+          </div>
+      </div>
+  </div>
+</div>
+
+<script>
+/**
+ * Fetch trend JSON and render as a compact sparkline using Chart.js.
+ * This logic is deliberately small and defensive so it degrades gracefully.
+ */
+
+function buildSparklineConfig(labels, data) {
+  return {
+    type: 'line',
+    data: {
+      labels: labels,
+      datasets: [{
+        data: data,
+        fill: true,
+        tension: 0.3,
+        borderWidth: 1.5,
+        pointRadius: 0,
+        // subtle styling; change as desired
+        borderColor: 'rgba(139,0,0,0.9)',        // maroon-ish
+        backgroundColor: 'rgba(139,0,0,0.12)', // faint fill
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { display: false },
+        y: { display: false }
+      },
+      elements: { line: { capBezierPoints: true } },
+      animation: { duration: 400 },
+    }
+  };
+}
+
+async function renderSparkline(url, canvasId) {
+  try {
+    const resp = await fetch(url, { credentials: 'same-origin' });
+    if (!resp.ok) throw new Error('Network response not ok');
+    const json = await resp.json();
+    const labels = json.data.map(d => d.date);
+    const values = json.data.map(d => d.count);
+    const ctx = document.getElementById(canvasId);
+    if (!ctx) return;
+    // Destroy previous chart instance if exists on the canvas (prevents duplicates on navigation)
+    if (ctx._chartInstance) {
+      ctx._chartInstance.destroy();
+    }
+    const cfg = buildSparklineConfig(labels, values);
+    ctx._chartInstance = new Chart(ctx.getContext('2d'), cfg);
+  } catch (err) {
+    console.error('Failed to render sparkline for', canvasId, err);
+    // Optionally show a fallback (like a small "—" or tiny bar) or leave blank.
+  }
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  renderSparkline("{% url 'api_members_trend' %}", 'membersSparkline');
+  renderSparkline("{% url 'api_tickets_trend' %}", 'ticketsSparkline');
+
+  // Optional: auto-refresh every X minutes (e.g. 5 minutes)
+  // setInterval(function(){
+  //   renderSparkline("{% url 'api_members_trend' %}", 'membersSparkline');
+  //   renderSparkline("{% url 'api_tickets_trend' %}", 'ticketsSparkline');
+  // }, 300000);
+});
+
+async function renderTicketsSparkline(url, canvasId) {
+  try {
+    const resp = await fetch(url, { credentials: 'same-origin' });
+    if (!resp.ok) {
+      console.error('Tickets trend API returned', resp.status);
+      return;
+    }
+    const json = await resp.json();
+    console.log('tickets trend json:', json); // <<-- inspect what's being returned
+
+    const labels = json.data.map(d => d.date);
+    const values = json.data.map(d => Number(d.count) || 0);
+
+    // Compute suggestedMin/suggestedMax padding to avoid completely flat look when values small
+    const maxVal = Math.max(...values, 1); // ensure at least 1
+    const minVal = Math.min(...values, 0);
+    const padding = Math.max(1, Math.round((maxVal - minVal) * 0.25)); // 25% of range or at least 1
+    const suggestedMin = Math.max(0, minVal - padding);
+    const suggestedMax = maxVal + padding;
+
+    const ctx = document.getElementById(canvasId);
+    if (!ctx) return;
+    if (ctx._chartInstance) ctx._chartInstance.destroy();
+
+    const cfg = {
+      type: 'line',
+      data: {
+        labels: labels,
+        datasets: [{
+          data: values,
+          fill: true,
+          tension: 0.3,
+          borderWidth: 1.5,
+          pointRadius: 0,
+          borderColor: 'rgba(16,185,129,0.95)',       // green-ish for tickets
+          backgroundColor: 'rgba(16,185,129,0.12)'
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { display: false },
+          y: {
+            display: false,
+            suggestedMin: suggestedMin,
+            suggestedMax: suggestedMax
+          }
+        },
+        elements: { line: { capBezierPoints: true } },
+        animation: { duration: 300 }
+      }
+    };
+
+    ctx._chartInstance = new Chart(ctx.getContext('2d'), cfg);
+
+    // optional: show a tiny label with change %
+    if (json.total_prev_30 !== undefined) {
+      const prev = Number(json.total_prev_30) || 0;
+      const last = Number(json.total_last_30) || 0;
+      let pct = 0;
+      let arrow = '';
+      if (prev === 0 && last > 0) {
+        pct = 100;
+        arrow = '▲';
+      } else if (prev === 0 && last === 0) {
+        pct = 0;
+      } else {
+        pct = Math.round(((last - prev) / prev) * 100);
+        arrow = pct > 0 ? '▲' : (pct < 0 ? '▼' : '');
+      }
+      // find element to show percent (you can create a small span with id 'ticketsDelta')
+      const el = document.getElementById('ticketsDelta');
+      if (el) {
+        el.textContent = `${arrow} ${Math.abs(pct)}%`;
+        el.classList.toggle('text-green-600', pct > 0);
+        el.classList.toggle('text-red-600', pct < 0);
+      }
+    }
+
+  } catch (err) {
+    console.error('Failed to render tickets sparkline', err);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  renderTicketsSparkline("{% url 'api_tickets_trend' %}", 'ticketsSparkline');
+});
+
+document.addEventListener('DOMContentLoaded', function() {
+  renderTicketsSparkline("{% url 'api_tickets_trend' %}", 'ticketsSparkline');
+  renderTicketsSparkline("{% url 'api_inprogress_trend' %}", 'inProgressSparkline');
+});
+
+</script>
+
+
+{% endblock %}

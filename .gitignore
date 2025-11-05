@@ -1,0 +1,11 @@
+# Environment variables
+.env
+# Environment files and local settings
+.env
+*.sqlite3
+__pycache__/
+/venv/
+/fta-venv/
+*.pyc
+*.log
+
